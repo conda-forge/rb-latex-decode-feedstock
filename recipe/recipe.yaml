@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  name: latex-decode
+  version: "0.5.0"
+  ruby_min: "3.3"
+
+package:
+  name: rb-latex-decode
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 1c16650dd05afc9ce69ef625a0505cf8a9a0331720eea637aae7b6f770191d53
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/latex/decode.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r latex/decode -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r latex/decode -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/latex-decode
+  license: GPL-3.0-or-later
+  license_file: ${{ name }}-${{ version }}/LICENSE
+  summary: Decodes strings formatted in LaTeX to equivalent Unicode strings.
+  documentation: https://www.rubydoc.info/gems/latex-decode
+  repository: https://github.com/inukshuk/latex-decode
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - conda-forge/ruby
